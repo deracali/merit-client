@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="fonts/font-icons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/styles.css"/>
+    <link rel="shortcut icon" href="images/logo/48.png" />
+    <link rel="apple-touch-icon-precomposed" href="images/logo/48.png" />
+    <title>Buy Quantity</title>
+
+<style>
+    /* Dark Theme Tier Card Styling */
+    .tier-card {
+        background: #161b26 !important;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        border: 1px solid #232a3b !important;
+        transition: all 0.3s ease;
+    }
+
+    .tier-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+
+    .tier-badge {
+        background: linear-gradient(135deg, #0d6efd, #0b5ed7) !important;
+        color: #ffffff !important;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+    }
+
+    .daily-return-tag {
+        background: rgba(25, 135, 84, 0.18) !important;
+        color: #20c997 !important;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    /* Dark Input Box Container */
+    .input-box-wrapper {
+        position: relative;
+        background: #202738 !important;
+        border: 1px solid #2d374d !important;
+        border-radius: 12px;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-box-wrapper:focus-within {
+        border-color: #0d6efd !important;
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.25) !important;
+        background: #202738 !important;
+    }
+
+    /* Dark Input Element */
+    .input-box-wrapper input#cryptoAmountInput {
+        border: none !important;
+        background-color: transparent !important;
+        background: transparent !important;
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff !important;
+        width: 100%;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .input-box-wrapper input#cryptoAmountInput::placeholder {
+        color: #64748b !important;
+        font-weight: 400;
+        font-size: 16px;
+    }
+
+    .select-wrapper select#fiatSelect {
+        border: none !important;
+        background-color: #2d374d !important;
+        color: #ffffff !important;
+        font-weight: 700;
+        font-size: 14px;
+        border-radius: 8px;
+        padding: 8px 12px;
+        cursor: pointer;
+        outline: none !important;
+    }
+
+    .tier-metrics {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px dashed #2d374d !important;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .metric-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .metric-label {
+        font-size: 12px;
+        color: #94a3b8 !important;
+        margin-bottom: 2px;
+    }
+
+    .metric-value {
+        font-size: 15px;
+        font-weight: 700;
+        color: #f8fafc !important;
+    }
+
+    .tier-range-info {
+        font-size: 12px;
+        color: #94a3b8 !important;
+        margin-top: 10px;
+        text-align: right;
+    }
+</style>
+</head>
+
+<body>
+    <div class="preload preload-container">
+      <div class="preload-logo" style="background-image: url('images/logo/144.png')">
+          <div class="spinner"></div>
+      </div>
+    </div>
+
+    <div class="header fixed-top bg-surface d-flex justify-content-between align-items-center">
+        <a href="javascript:void(0);" class="left back-btn"><i class="icon-left-btn"></i></a>
+       
+    </div>
+
+    <div class="pt-45 pb-16">
+        <div class="tf-container">
+          <div class="mt-4 coin-item style-2 gap-8">
+            <img src="images/coin/coin-1.jpg" alt="img" class="img">
+            <h5 id="cryptoTitle">Buy BTC</h5>
+          </div>
+
+          <div class="mt-16 d-flex justify-content-between align-items-center">
+            <span class="fw-bold">Investment Amount</span>
+            <span class="text-primary d-flex align-items-center gap-4" style="font-size: 13px;">By quantity <i class="icon-leftRight"></i></span>
+          </div>
+
+          <!-- Tier Card Box -->
+          <div class="tier-card mt-8">
+            <div class="tier-header">
+              <span class="tier-badge" id="tierBadge">Tier 1</span>
+              <span class="daily-return-tag" id="dailyRateTag">⚡ 2.0% / Day</span>
+            </div>
+
+            <div class="input-box-wrapper">
+              <input type="number" id="cryptoAmountInput" placeholder="Min $20" step="any" min="0">
+              <div class="select-wrapper">
+                <select class="tf-select" id="fiatSelect">
+                  <option value="USD">USD</option>
+                  <option value="VND">VND</option>
+                  <option value="BTC">BTC</option>
+                </select>
+              </div>  
+            </div>
+
+            <div class="tier-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Est. Daily Profit</span>
+                <span class="metric-value text-success" id="dailyProfitText">$0.00</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">30-Day Return</span>
+                <span class="metric-value" id="monthlyReturnText">$0.00</span>
+              </div>
+            </div>
+
+            <div class="tier-range-info" id="tierRangeText">
+              Range: $20 – $100
+            </div>
+          </div>
+          
+          <p class="mt-12 text-muted small" id="exchangeRateText">1 BTC ≈ $65,000.00 USD</p>
+          
+          <!-- Next step trigger button -->
+          <button id="btnProceedBuy" class="tf-btn lg primary mt-32">Buy Now</button>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const cryptoId = urlParams.get('cryptoId') || '65c2f822e11d9a001a112233';
+        const cryptoSymbol = urlParams.get('symbol') || 'BTC';
+        const unitRate = 65000;
+
+        const amountInput = document.getElementById('cryptoAmountInput');
+        const fiatSelect = document.getElementById('fiatSelect');
+        const btnProceed = document.getElementById('btnProceedBuy');
+
+        const tierBadge = document.getElementById('tierBadge');
+        const dailyRateTag = document.getElementById('dailyRateTag');
+        const dailyProfitText = document.getElementById('dailyProfitText');
+        const monthlyReturnText = document.getElementById('monthlyReturnText');
+        const tierRangeText = document.getElementById('tierRangeText');
+
+        // Tier definitions configuration
+        const TIERS = [
+            { level: 1, min: 20, max: 100, rate: 0.02, name: "Tier 1" },
+            { level: 2, min: 101, max: 1000, rate: 0.035, name: "Tier 2" },
+            { level: 3, min: 1001, max: 10000, rate: 0.05, name: "Tier 3" },
+            { level: 4, min: 10001, max: 49999, rate: 0.075, name: "Tier 4" },
+            { level: 5, min: 50000, max: Infinity, rate: 0.10, name: "VIP Tier (Highest)" }
+        ];
+
+        function calculateTier(amount) {
+            if (!amount || amount < 20) {
+                return TIERS[0]; // Default to Tier 1
+            }
+            return TIERS.find(t => amount >= t.min && amount <= t.max) || TIERS[TIERS.length - 1];
+        }
+
+        function updateTierCard() {
+            const amount = parseFloat(amountInput.value) || 0;
+            const currentTier = calculateTier(amount);
+
+            const dailyRatePct = (currentTier.rate * 100).toFixed(1);
+            const dailyProfit = amount * currentTier.rate;
+            const monthlyReturn = amount + (dailyProfit * 30);
+
+            tierBadge.textContent = currentTier.name;
+            dailyRateTag.textContent = `⚡ ${dailyRatePct}% / Day`;
+            dailyProfitText.textContent = `$${dailyProfit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            monthlyReturnText.textContent = `$${monthlyReturn.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            if (currentTier.max === Infinity) {
+                tierRangeText.textContent = `Range: $50,000+`;
+            } else {
+                tierRangeText.textContent = `Range: $${currentTier.min.toLocaleString()} – $${currentTier.max.toLocaleString()}`;
+            }
+        }
+
+        amountInput.addEventListener('input', updateTierCard);
+
+        btnProceed.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const amountValue = parseFloat(amountInput.value);
+            if (!amountValue || amountValue < 20) {
+                alert('Minimum investment amount is $20 (Tier 1)');
+                return;
+            }
+
+            const selectedFiat = fiatSelect.value;
+            const totalFiatCost = (amountValue * unitRate).toFixed(2);
+            const activeTier = calculateTier(amountValue);
+
+            const buyOrderData = {
+                cryptoId: cryptoId,
+                cryptoSymbol: cryptoSymbol,
+                cryptoAmount: amountValue,
+                fiatCurrency: selectedFiat.toLowerCase(),
+                fiatAmount: totalFiatCost,
+                rateApplied: unitRate,
+                tierLevel: activeTier.level,
+                dailyReturnPercentage: activeTier.rate * 100
+            };
+
+            localStorage.setItem('pendingBuyOrder', JSON.stringify(buyOrderData));
+            window.location.href = 'choose-payment.html';
+        });
+
+        // Initialize state on page load
+        updateTierCard();
+    });
+    </script>
+</body>
+</html>

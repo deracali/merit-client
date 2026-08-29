@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover">
+    <!-- font -->
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="fonts/font-icons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/styles.css"/>
+
+    <!-- Favicon and Touch Icons -->
+    <link rel="shortcut icon" href="images/logo/48.png" />
+    <link rel="apple-touch-icon-precomposed" href="images/logo/48.png" />
+
+    <title>Recharge</title>
+    <style>
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            padding: 4px 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .copy-btn:hover {
+            background: var(--primary-color, #2563eb);
+            border-color: var(--primary-color, #2563eb);
+            color: #fff;
+        }
+        .account-details-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .copyable-value {
+            font-family: monospace;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- preload -->
+    <div class="preload preload-container">
+        <div class="preload-logo" style="background-image: url('images/logo/144.png')">
+            <div class="spinner"></div>
+        </div>
+    </div>
+    <!-- /preload --> 
+
+    <div class="header fixed-top bg-surface d-flex justify-content-center align-items-center">
+        <a href="javascript:void(0);" class="left back-btn"><i class="icon-left-btn"></i></a>
+        <h3>Recharge</h3>
+    </div>
+
+    <div class="pt-45 pb-90">
+        <div class="tf-container">
+            <!-- Selected Payment Method Indicator -->
+            <div class="mt-4 accent-box-v2 bg-menuDark">
+                <span class="text-small text-secondary">Payment Method:</span>
+                <h5 id="activePaymentMethodDisplay" class="mt-4 text-primary d-flex align-items-center gap-8">
+                    <i class="icon-wallet"></i> Wallet Transfer
+                </h5>
+            </div>
+
+            <!-- Balance & Amount Input -->
+            <div class="mt-12 accent-box-v2 bg-menuDark">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Your Balance:</span>
+                    <h5 id="userBalanceDisplay">$0.00</h5>
+                </div>
+                <div class="mt-12 box-input-field">
+                    <input type="number" id="rechargeInput" value="50" required class="clear-ip value_input ip-style2" placeholder="0.00" step="any">
+                    
+                </div>
+            </div>
+            
+           
+
+            <!-- Dynamic Deposit Accounts List -->
+            <h5 class="mt-20">Select Deposit Account Details</h5>
+            <ul class="mt-12" id="paymentAddressesContainer">
+                <li class="p-16 text-center text-secondary">Loading payment options...</li>
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="menubar-footer footer-fixed bg-surface">
+        <div class="inner-bar">
+            <a href="javascript:void(0);" id="btnConfirmRecharge" class="tf-btn lg primary">Confirm</a>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const inputField = document.getElementById('rechargeInput');
+        const presetTags = document.querySelectorAll('#moneyPresetList .tag-money');
+        const clearBtn = document.getElementById('clearInputBtn');
+        const confirmBtn = document.getElementById('btnConfirmRecharge');
+        const addressesContainer = document.getElementById('paymentAddressesContainer');
+        const methodDisplay = document.getElementById('activePaymentMethodDisplay');
+
+        let selectedAddressId = null;
+        let availableAddresses = [];
+
+        // 1. Get selected method from localStorage (Default to 'wallet')
+        const rawSelectedMethod = localStorage.getItem('selectedPaymentMethod') || 'wallet';
+        
+        const methodTypeMap = {
+            'wallet': 'CRYPTO',
+            'bank_transfer': 'BANK',
+            'paypal': 'PAYPAL'
+        };
+
+        const targetType = methodTypeMap[rawSelectedMethod] || 'CRYPTO';
+
+        const methodConfig = {
+            'CRYPTO': { label: 'Wallet Transfer (Crypto)', icon: 'icon-wallet' },
+            'BANK': { label: 'Bank Transfer', icon: 'icon-bank' },
+            'PAYPAL': { label: 'PayPal Account', icon: 'icon-paypal' }
+        };
+
+        const activeConfig = methodConfig[targetType];
+        if (methodDisplay) {
+            methodDisplay.innerHTML = `<i class="${activeConfig.icon}"></i> ${activeConfig.label}`;
+        }
+
+        // 2. Pre-fill amount if coming from order flow
+        const pendingOrder = localStorage.getItem('pendingBuyOrder');
+        if (pendingOrder) {
+            try {
+                const parsed = JSON.parse(pendingOrder);
+                if (parsed.fiatAmount) {
+                    inputField.value = parsed.fiatAmount;
+                    syncActiveTag(parsed.fiatAmount);
+                }
+            } catch (e) {
+                console.error("Error reading order data", e);
+            }
+        }
+
+        // 3. Fetch addresses from API
+        fetchPaymentAddresses();
+
+        async function fetchPaymentAddresses() {
+            try {
+                const response = await fetch('https://merit-server-ke48.onrender.com/api/accounts/address');
+                const result = await response.json();
+
+                if (result.success && result.data && result.data.length > 0) {
+                    const filtered = result.data.filter(item => item.type === targetType);
+                    availableAddresses = filtered.length > 0 ? filtered : result.data;
+                    renderAddresses(availableAddresses);
+                } else {
+                    addressesContainer.innerHTML = '<li class="p-16 text-center text-secondary">No payment accounts configured</li>';
+                }
+            } catch (err) {
+                console.error('Failed to load accounts:', err);
+                addressesContainer.innerHTML = '<li class="p-16 text-center text-red">Error fetching deposit accounts</li>';
+            }
+        }
+
+        // 4. Render accounts with full details & copy button
+        function renderAddresses(addresses) {
+            selectedAddressId = addresses[0]._id;
+
+            addressesContainer.innerHTML = addresses.map((addr, idx) => {
+                let primaryTitle = '';
+                let detailsMarkup = '';
+                let badgeText = addr.asset || addr.type;
+                let copyTargetValue = '';
+
+              if (addr.type === 'BANK') {
+    primaryTitle = addr.bankName || 'Bank Transfer';
+    copyTargetValue = addr.accountNumber || '';
+    detailsMarkup = `
+        <div class="mt-8 text-small">
+            <div><span class="text-secondary">Account Name:</span> <strong class="text-white">${addr.accountName || 'N/A'}</strong></div>
+            <div class="mt-4 d-inline-flex align-items-center justify-content-between gap-8 accent-box-v2 bg-menuDark p-8 rounded w-100">
+                <div class="flex-grow-1 min-w-0">
+                    <span class="text-secondary d-block">Account Number:</span>
+                    <span class="copyable-value text-primary fs-14 fw-6 text-truncate d-block">${addr.accountNumber || 'N/A'}</span>
+                </div>
+                <button type="button" class="copy-btn w-auto flex-shrink-0 text-small text-white d-inline-flex align-items-center gap-4 border-0" data-copy="${copyTargetValue}">
+                    <i class="icon-copy"></i> Copy
+                </button>
+            </div>
+        </div>
+    `;
+} else if (addr.type === 'PAYPAL') {
+    primaryTitle = 'PayPal Payment';
+    copyTargetValue = addr.paypalEmail || '';
+    detailsMarkup = `
+        <div class="mt-8 text-small">
+            <div class="d-inline-flex align-items-center justify-content-between gap-8 accent-box-v2 bg-menuDark p-8 rounded w-100">
+                <div class="flex-grow-1 min-w-0">
+                    <span class="text-secondary d-block">PayPal Email:</span>
+                    <span class="copyable-value text-primary fs-14 fw-6 text-truncate d-block">${addr.paypalEmail || 'N/A'}</span>
+                </div>
+                <button type="button" class="copy-btn w-auto flex-shrink-0 text-small text-white d-inline-flex align-items-center gap-4 border-0" data-copy="${copyTargetValue}">
+                    <i class="icon-copy"></i> Copy
+                </button>
+            </div>
+        </div>
+    `;
+} else if (addr.type === 'CRYPTO') {
+    primaryTitle = `${addr.network || 'Crypto'} Transfer`;
+    copyTargetValue = addr.cryptoAddress || '';
+    detailsMarkup = `
+        <div class="mt-8 text-small">
+            <div><span class="text-secondary">Network:</span> <strong class="text-white">${addr.network || 'N/A'}</strong></div>
+            <div class="mt-4 d-inline-flex align-items-center justify-content-between gap-8 accent-box-v2 bg-menuDark p-8 rounded w-100">
+                <div class="flex-grow-1 min-w-0">
+                    <span class="text-secondary d-block">Wallet Address:</span>
+                    <span class="copyable-value text-primary fs-12 fw-6 text-truncate d-block">${addr.cryptoAddress || 'N/A'}</span>
+                </div>
+                <button type="button" class="copy-btn w-auto flex-shrink-0 text-small text-white d-inline-flex align-items-center gap-4 border-0" data-copy="${copyTargetValue}">
+                    <i class="icon-copy"></i> Copy
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+                return `
+                    <li class="${idx > 0 ? 'mt-12' : ''}">
+                        <div class="accent-box item-check-style3 bg-menuDark address-option ${idx === 0 ? 'active' : ''}" data-id="${addr._id}">
+                            <div class="d-flex justify-content-between align-items-center w-100">
+                                <h5 class="d-flex align-items-center gap-8">
+                                    <i class="${activeConfig.icon}"></i> ${primaryTitle}
+                                </h5>
+                                <span class="text-small text-primary fw-6">${badgeText}</span>
+                            </div>
+                            ${detailsMarkup}
+                        </div>
+                    </li>
+                `;
+            }).join('');
+
+            // Card selection click binding
+            document.querySelectorAll('.address-option').forEach(element => {
+                element.addEventListener('click', function(e) {
+                    // Prevent card switch when copy button is clicked
+                    if (e.target.closest('.copy-btn')) return;
+
+                    document.querySelectorAll('.address-option').forEach(el => el.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedAddressId = this.getAttribute('data-id');
+                });
+            });
+
+            // Copy button click handler
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const textToCopy = this.getAttribute('data-copy');
+                    if (!textToCopy) return;
+
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        const originalHTML = this.innerHTML;
+                        this.innerHTML = '<i class="icon-check"></i> Copied!';
+                        this.style.background = '#10b981';
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalHTML;
+                            this.style.background = '';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Copy failed:', err);
+                    });
+                });
+            });
+        }
+
+        // 5. Amount Tag Handlers
+        presetTags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                presetTags.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                inputField.value = this.getAttribute('data-amount');
+            });
+        });
+
+        inputField.addEventListener('input', () => {
+            syncActiveTag(inputField.value);
+        });
+
+        function syncActiveTag(val) {
+            presetTags.forEach(t => {
+                if (t.getAttribute('data-amount') === String(val)) {
+                    t.classList.add('active');
+                } else {
+                    t.classList.remove('active');
+                }
+            });
+        }
+
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                inputField.value = '';
+                presetTags.forEach(t => t.classList.remove('active'));
+            });
+        }
+
+        // 6. Save data to localStorage and navigate
+        confirmBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const amount = parseFloat(inputField.value);
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount.');
+                return;
+            }
+
+            const selectedAccount = availableAddresses.find(a => a._id === selectedAddressId);
+
+            const rechargePayload = {
+                amount: amount,
+                paymentMethodType: targetType,
+                addressId: selectedAddressId,
+                selectedAccount: selectedAccount || null,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('rechargePaymentDetails', JSON.stringify(rechargePayload));
+            window.location.href = 'payment-confirm.html';
+        });
+    });
+    </script>
+</body>
+</html>

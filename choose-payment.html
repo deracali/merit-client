@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="fonts/font-icons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/styles.css"/>
+    <link rel="shortcut icon" href="images/logo/48.png" />
+    <link rel="apple-touch-icon-precomposed" href="images/logo/48.png" />
+    <title>Choose Payment Method</title>
+</head>
+
+<body>
+    <div class="preload preload-container">
+        <div class="preload-logo" style="background-image: url('images/logo/144.png')">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <div class="header fixed-top bg-surface d-flex justify-content-center align-items-center">
+        <a href="javascript:void(0);" class="left back-btn"><i class="icon-left-btn"></i></a>
+        <h3>Choose payment method</h3>
+    </div>
+
+    <div class="pt-45 pb-16">
+        <div class="tf-container">
+            <div class="mt-4 text-center">
+                <p class="text-small">you will pay</p>
+                <div class="mt-8">
+                    <h1 class="d-inline-block text-primary" id="displayFiatAmount">0.00</h1>
+                    <h4 class="d-inline-block text-primary" id="displayFiatCurrency">USD</h4>
+                </div>
+            </div>
+
+            <ul class="mt-20">
+                <!-- 1. Wallet Transfer -->
+                <li>
+                    <a href="javascript:void(0);" data-method="wallet" class="accent-box item-check-style3 bg-menuDark select-payment-btn">
+                        <label class="content d-flex justify-content-between pointer-events-none">
+                            <div class="flex-grow-1">
+                                <span class="text-small">Crypto / Internal Wallet</span>
+                                <h5 class="mt-8 d-flex align-items-center gap-4"><i class="icon-wallet icon"></i> Wallet Transfer</h5>
+                            </div>
+                            <h4 class="displayItemCost">0.00$</h4>
+                        </label>
+                    </a>
+                </li>
+
+                <!-- 2. Bank Transfer -->
+                <li class="mt-12">
+                    <a href="javascript:void(0);" data-method="bank_transfer" class="accent-box item-check-style3 bg-menuDark select-payment-btn">
+                        <label class="content d-flex justify-content-between pointer-events-none">
+                            <div class="flex-grow-1">
+                                <span class="text-small">Direct Account Deposit</span>
+                                <h5 class="mt-8 d-flex align-items-center gap-4"><i class="icon-bank icon"></i> Bank Transfer</h5>
+                            </div>
+                            <h4 class="displayItemCost">0.00$</h4>
+                        </label>
+                    </a>
+                </li>
+
+                <!-- 3. PayPal -->
+                <li class="mt-12">
+                    <a href="javascript:void(0);" data-method="paypal" class="accent-box item-check-style3 bg-menuDark select-payment-btn">
+                        <label class="content d-flex justify-content-between pointer-events-none">
+                            <div class="flex-grow-1">
+                                <span class="text-small">Instant Online Payment</span>
+                                <h5 class="mt-8 d-flex align-items-center gap-4"><i class="icon-paypal icon"></i> PayPal</h5>
+                            </div>
+                            <h4 class="displayItemCost">0.00$</h4>
+                        </label>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Retrieve order details from localStorage
+        const rawOrderData = localStorage.getItem('pendingBuyOrder');
+        let buyOrder = {};
+
+        if (rawOrderData) {
+            try {
+                buyOrder = JSON.parse(rawOrderData);
+                const currency = buyOrder.fiatCurrency ? buyOrder.fiatCurrency.toUpperCase() : 'USD';
+                const formattedAmount = Number(buyOrder.fiatAmount || 0).toLocaleString();
+
+                document.getElementById('displayFiatAmount').innerText = formattedAmount;
+                document.getElementById('displayFiatCurrency').innerText = currency;
+
+                document.querySelectorAll('.displayItemCost').forEach(el => {
+                    el.innerText = `${formattedAmount} ${currency}`;
+                });
+            } catch (e) {
+                console.error('Error parsing pending order', e);
+            }
+        }
+
+        // Handle payment method click
+        document.querySelectorAll('.select-payment-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const selectedMethod = this.getAttribute('data-method');
+
+                // Save selected method alongside existing order payload
+                const paymentDetails = {
+                    ...buyOrder,
+                    paymentMethod: selectedMethod,
+                    timestamp: new Date().toISOString()
+                };
+
+                localStorage.setItem('selectedPaymentMethod', selectedMethod);
+                localStorage.setItem('pendingBuyOrder', JSON.stringify(paymentDetails));
+
+                // Navigate directly to recharge.html
+                window.location.href = 'recharge.html';
+            });
+        });
+    });
+    </script>
+</body>
+</html>

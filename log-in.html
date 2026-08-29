@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover">
+    <!-- font -->
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="fonts/font-icons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/styles.css"/>
+
+    <!-- Favicon and Touch Icons  -->
+    <link rel="shortcut icon" href="images/logo/48.png" />
+    <link rel="apple-touch-icon-precomposed" href="images/logo/48.png" />
+
+    <title>log-in</title>
+</head>
+
+<body>
+    <!-- preload -->
+    <div class="preload preload-container">
+        <div class="preload-logo" style="background-image: url('images/logo/144.png')">
+            <div class="spinner"></div>
+        </div>
+    </div>
+    <!-- /preload --> 
+
+    <div class="header fixed-top bg-surface">
+        <a href="#" class="left back-btn"><i class="icon-left-btn"></i></a>
+    </div>
+
+    <div class="pt-45 pb-20">
+        <div class="tf-container">
+            <div class="mt-32">
+                <h2 class="text-center">Login Cointex</h2>
+                <ul class="mt-40 socials-login">
+                    <li class="mt-12"><a href="home.html" class="tf-btn md social dark"><img src="images/logo/fb.jpg" alt="img"> Continue with Facebook</a></li>
+                    <li class="mt-12"><a href="home.html" class="tf-btn md social dark"><img src="images/logo/google.jpg" alt="img"> Continue with Google</a></li>
+                    <li class="mt-12"><a href="home.html" class="tf-btn md social dark"><img src="images/logo/apple.jpg" alt="img"> Continue with Apple</a></li>
+                </ul>
+            </div>
+            
+            <div class="auth-line mt-12">Or</div>
+
+            <!-- Error Banner Container -->
+            <div id="errorMessage" style="display: none; color: #ef4444; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.75rem; border-radius: 8px; font-size: 0.875rem; margin-top: 1rem; text-align: center;"></div>
+
+            <form id="loginForm" class="mt-16">
+                <fieldset class="mt-16">
+                    <label class="label-ip">
+                        <p class="mb-8 text-small">Email</p>
+                        <input type="email" id="email" required placeholder="Example@gmail.com">
+                    </label>
+                </fieldset>
+                
+                <fieldset class="mt-16 mb-12">
+                    <label class="label-ip">
+                        <p class="mb-8 text-small">Password</p>
+                        <div class="box-auth-pass">
+                            <input type="password" id="password" required placeholder="Your password" class="password-field">
+                            <span class="show-pass">
+                                <i class="icon-view"></i>
+                                <i class="icon-view-hide"></i>
+                            </span>
+                        </div>
+                    </label>
+                </fieldset>
+
+                <a href="reset-pass.html" class="text-secondary">Forgot Password?</a>
+                
+                <button type="submit" id="submitBtn" class="mt-20 tf-btn primary w-100">Login</button>
+
+                <p class="mt-20 text-center text-small">Don't have an account? &ensp;<a href="register.html">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
+
+    <!-- Login API Authentication Script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const loginForm = document.getElementById('loginForm');
+        const errorEl = document.getElementById('errorMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        if (!loginForm) return;
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Clear previous errors
+            errorEl.style.display = 'none';
+            errorEl.textContent = '';
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                errorEl.textContent = 'Please enter both email and password.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                // Update UI state
+                submitBtn.disabled = true;
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = 'Logging in...';
+
+                const response = await fetch('https://merit-server-ke48.onrender.com/api/users/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    // Persist authentication data
+                    localStorage.setItem('token', result.token);
+                    localStorage.setItem('userId', result.data._id);
+                    localStorage.setItem('user', JSON.stringify(result.data));
+
+                    // Redirect to Home dashboard
+                    window.location.href = 'home.html';
+                } else {
+                    errorEl.textContent = result.message || 'Login failed. Please check your credentials.';
+                    errorEl.style.display = 'block';
+                }
+            } catch (err) {
+                console.error('Login request error:', err);
+                errorEl.textContent = 'Unable to connect to the server. Please try again later.';
+                errorEl.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Login';
+            }
+        });
+    });
+    </script>
+</body>
+</html>

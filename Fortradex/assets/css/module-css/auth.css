@@ -1,0 +1,217 @@
+/* Core Layout Utilities (If you don't already have them) */
+.centred { text-align: center; }
+.text-center { text-align: center; }
+.clearfix::after { content: ""; clear: both; display: table; }
+.pt_90 { padding-top: 90px; }
+.pb_0 { padding-bottom: 0px; }
+.pb_120 { padding-bottom: 120px; }
+.auto-container {
+    position: relative;
+    max-width: 1200px;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+
+/* Page Title Styles */
+.page-title {
+    position: relative;
+    background: #f7f9fc; /* Soft background color fallback */
+    overflow: hidden;
+}
+.page-title .content-box h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #1c2733;
+    margin-bottom: 10px;
+}
+.page-title .bread-crumb li {
+    position: relative;
+    display: inline-block;
+    font-size: 16px;
+    color: #6c757d;
+}
+.page-title .bread-crumb li a {
+    color: #0066cc;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.page-title .bread-crumb li a:hover {
+    color: #004499;
+}
+.page-title .bread-crumb li+li:before {
+    content: "/";
+    padding: 0 10px;
+    color: #6c757d;
+}
+
+/* Account Form Section Styles */
+.open-account-section {
+    background-color: #ffffff;
+}
+.sec-title h2 {
+    font-size: 32px;
+    color: #1c2733;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+.sec-title p {
+    color: #6c757d;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+.form-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    padding: 50px;
+    border-radius: 10px;
+    border: 1px solid #eaeaea;
+}
+
+/* Form Controls */
+.account-form .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+.form-group {
+    position: relative;
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding: 0 15px;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+}
+.form-group.full-width {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #1c2733;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="password"],
+.form-group select {
+    width: 100%;
+    height: 50px;
+    border: 1px solid #e0e0e0;
+    background: #fdfdfd;
+    border-radius: 5px;
+    padding: 0 20px;
+    font-size: 15px;
+    color: #495057;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #0066cc;
+    background: #fff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 102, 204, 0.1);
+}
+
+/* Checkbox Style */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+}
+.checkbox-group input {
+    margin-right: 10px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+.checkbox-group label {
+    margin-bottom: 0;
+    font-weight: 400;
+    color: #6c757d;
+}
+.checkbox-group label a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+/* Button Style */
+.theme-btn {
+    display: inline-block;
+    background: #0066cc;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 14px 35px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.theme-btn:hover {
+    background: #004499;
+    box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+    .form-group {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .form-inner {
+        padding: 30px 20px;
+    }
+}
+
+
+
+/* Helper for layout spacing inside the form labels */
+.float-left {
+    float: left;
+}
+.label-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.label-wrapper label {
+    margin-bottom: 0 !important;
+}
+
+/* Forgot Password Link styling */
+.forgot-pass-link {
+    font-size: 13px;
+    color: #0066cc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.forgot-pass-link:hover {
+    color: #004499;
+    text-decoration: underline;
+}
+
+/* Login Form Footer link styling */
+.form-footer {
+    margin-top: 15px;
+    margin-bottom: 0 !important;
+}
+.form-footer p {
+    font-size: 15px;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+.form-footer a {
+    color: #0066cc;
+    font-weight: 600;
+    text-decoration: none;
+}
+.form-footer a:hover {
+    color: #004499;
+    text-decoration: underline;
+}

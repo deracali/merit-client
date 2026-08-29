@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover">
+    <!-- font -->
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="fonts/font-icons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/swiper-bundle.min.css">
+    <link rel="stylesheet"type="text/css" href="css/styles.css"/>
+
+   
+    <!-- Favicon and Touch Icons  -->
+    <link rel="shortcut icon" href="images/logo/48.png" />
+    <link rel="apple-touch-icon-precomposed" href="images/logo/48.png" />
+
+    <title>home</title>
+    <style>#notiBtn { position: relative; display: inline-flex; align-items: center; justify-content: center; } #notiBadge { position: absolute !important; top: -5px !important; right: -7px !important; min-width: 15px; height: 15px; padding: 0 4px; display: flex !important; align-items: center; justify-content: center; border-radius: 50%; font-size: 9px !important; font-weight: 600; line-height: 15px; z-index: 10; pointer-events: none; }</style>
+</head>
+
+<body>
+     <!-- preloade -->
+     <div class="preload preload-container">
+        <div class="preload-logo" style="background-image: url('images/logo/144.png')">
+          <div class="spinner"></div>
+        </div>
+      </div>
+      <!-- /preload --> 
+
+    <div class="header-style2 fixed-top bg-menuDark">
+        <div class="d-flex justify-content-between align-items-center gap-14">
+            <div class="box-account style-2">
+                <a href="user-info.html">
+                    <img src="images/avt/avt2.jpg" alt="img" class="avt">
+                </a>
+                <div class="search-box box-input-field style-2">
+                    <a href="home-search.html" class="icon-search"></a>
+                    <input type="text" placeholder="Looking for crypto" required class="clear-ip">
+                    <i class="icon-close"></i>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-8">
+                <a href="list-blog.html" class="icon-gift"></a>
+              <a
+    href="#notification"
+    id="notiBtn"
+    class="icon-noti box-noti position-relative"
+    data-bs-toggle="modal"
+>
+    <span
+        id="notiBadge"
+        class="badge rounded-pill bg-danger position-absolute top-0 end-0 d-none"
+        style="font-size: 10px;"
+    >0</span>
+</a>
+            </div>
+        </div>
+    </div>
+    <div class="pt-68 pb-80">
+      <div class="bg-menuDark tf-container">
+    <div class="pt-12 pb-12 mt-4">
+        <h5>
+            <span class="text-primary">My Wallet</span> - 
+            <a href="#" class="choose-account" data-bs-toggle="modal" data-bs-target="#accountWallet">
+                <span class="dom-text" id="selectedAccountLabel">USD Account</span> &nbsp;
+                <i class="icon-select-down"></i>
+            </a>
+        </h5>
+        <h1 class="mt-16"><a href="#" id="displayedBalance">$0.00</a></h1>
+        <ul class="mt-16 grid-4 m--16">
+            <li>
+                <a href="choose-payment.html" class="tf-list-item d-flex flex-column gap-8 align-items-center">
+                    <span class="box-round bg-surface d-flex justify-content-center align-items-center"><i class="icon icon-way"></i></span>
+                    Send
+                </a>
+            </li>
+            <li>
+                <a href="qr-code2.html" class="tf-list-item d-flex flex-column gap-8 align-items-center">
+                    <span class="box-round bg-surface d-flex justify-content-center align-items-center"><i class="icon icon-way2"></i></span>
+                    Receive
+                </a>
+            </li>
+            <li>
+                <a href="buy-quantity.html" class="tf-list-item d-flex flex-column gap-8 align-items-center">
+                    <span class="box-round bg-surface d-flex justify-content-center align-items-center"><i class="icon icon-wallet"></i></span>
+                    Buy
+                </a>
+            </li>
+            <li>
+                <a href="earn.html" class="tf-list-item d-flex flex-column gap-8 align-items-center">
+                    <span class="box-round bg-surface d-flex justify-content-center align-items-center"><i class="icon icon-exchange"></i></span>
+                    Earn
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Account Selection Modal -->
+<div class="modal fade action-sheet" id="accountWallet" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-surface">
+            <div class="modal-header">
+                <h5 class="modal-title">Select Account</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="pt-10 pb-10" id="accountListContainer">
+                    <!-- Dynamic Account Items Populated Here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        <div class="bg-menuDark tf-container">
+            <div class="pt-12 pb-12 mt-4">
+                <h5>Market</h5>
+
+                <div class="swiper tf-swiper swiper-wrapper-r mt-16" data-space-between="16" data-preview="2.8" data-tablet="2.8" data-desktop="3">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <a href="exchange-market.html" class="coin-box d-block">
+                                <div class="coin-logo">
+                                    <img src="images/coin/market-1.jpg" alt="img" class="logo">
+                                    <div class="title">
+                                        <p>Bitcoin</p>
+                                        <span>BTC</span>
+                                    </div>
+                                </div>
+                                <div class="mt-8 mb-8 coin-chart">
+                                    <div id="line-chart-1"></div>
+                                </div>
+                                <div class="coin-price d-flex justify-content-between">
+                                    <span>$30780</span>
+                                    <span class="text-primary d-flex align-items-center gap-2"><i class="icon-select-up"></i> 11,75%</span>
+                                </div>
+                                <div class="blur bg1">
+                                </div>
+                                
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="exchange-market.html" class="coin-box d-block">
+                                <div class="coin-logo">
+                                    <img src="images/coin/market-3.jpg" alt="img" class="logo">
+                                    <div class="title">
+                                        <p>Binance</p>
+                                        <span>BNB</span>
+                                    </div>
+                                </div>
+                                <div class="mt-8 mb-8 coin-chart">
+                                    <div id="line-chart-2"></div>
+                                </div>
+                                <div class="coin-price d-flex justify-content-between">
+                                    <span>$270.10</span>
+                                    <span class="text-primary d-flex align-items-center gap-2"><i class="icon-select-up"></i> 21,59%</span>
+                                </div>
+                                <div class="blur bg2">
+                                </div>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="exchange-market.html" class="coin-box d-block">
+                                <div class="coin-logo">
+                                    <img src="images/coin/coin-3.jpg" alt="img" class="logo">
+                                    <div class="title">
+                                        <p>Ethereum</p>
+                                        <span>ETH</span>
+                                    </div>
+                                </div>
+                                <div class="mt-8 mb-8 coin-chart">
+                                    <div id="line-chart-3"></div>
+                                </div>
+                                <div class="coin-price d-flex justify-content-between">
+                                    <span>$1478.10</span>
+                                    <span class="text-primary d-flex align-items-center gap-2"><i class="icon-select-up"></i> 4,75%</span>
+                                </div>
+                                <div class="blur bg3">
+                                </div>
+                            </a>
+                        </div>
+                         <div class="swiper-slide">
+                            <a href="choose-payment.html" class="coin-box d-block">
+                                <div class="coin-logo">
+                                    <img src="images/coin/market-1.jpg" alt="img" class="logo">
+                                    <div class="title">
+                                        <p>Bitcoin</p>
+                                        <span>BTC</span>
+                                    </div>
+                                </div>
+                                <div class="mt-8 mb-8 coin-chart">
+                                    <div id="line-chart-4"></div>
+                                </div>
+                                <div class="coin-price d-flex justify-content-between">
+                                    <span>$30780</span>
+                                    <span class="text-primary d-flex align-items-center gap-2"><i class="icon-select-up"></i> 11,75%</span>
+                                </div>
+                                <div class="blur bg1">
+                                </div>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="choose-payment.html" class="coin-box d-block">
+                                <div class="coin-logo">
+                                    <img src="images/coin/market-3.jpg" alt="img" class="logo">
+                                    <div class="title">
+                                        <p>Bitcoin</p>
+                                        <span>BTC</span>
+                                    </div>
+                                </div>
+                                <div class="mt-8 mb-8 coin-chart">
+                                    <div id="line-chart-5"></div>
+                                </div>
+                                <div class="coin-price d-flex justify-content-between">
+                                    <span>$30780</span>
+                                    <span class="text-primary d-flex align-items-center gap-2"><i class="icon-select-up"></i> 11,75%</span>
+                                </div>
+                                <div class="blur bg2">
+                                </div>
+                            </a>
+                        </div> -->
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+        <div class="bg-menuDark tf-container">
+            <div class="pt-12 pb-12 mt-4">
+                <div class="wrap-filter-swiper">
+                    <h5><a href="cryptex-rating.html" class="cryptex-rating"><i class="icon-star"></i>Cryptex Rating</a></h5> 
+                    <!-- <div class="swiper swiper-wrapper-r market-swiper" data-space-between="20" data-preview="auto"> -->
+                        <div class="swiper-wrapper1 menu-tab-v3 mt-12" role="tablist">
+                            <div class="swiper-slide1 nav-link active" data-bs-toggle="tab" data-bs-target="#favorites"  role="tab" aria-controls="favorites" aria-selected="true">
+                                Favorites     
+                            </div>
+                            <div class="swiper-slide1 nav-link" data-bs-toggle="tab" data-bs-target="#top" role="tab" aria-controls="top" aria-selected="false">
+                                Top   
+                            </div>
+                            <div class="swiper-slide1 nav-link" data-bs-toggle="tab" data-bs-target="#popular" role="tab" aria-controls="popular" aria-selected="false">
+                                Popular  
+                            </div>
+                            <div class="swiper-slide1 nav-link" data-bs-toggle="tab" data-bs-target="#price" role="tab" aria-controls="price" aria-selected="false">
+                                Token price   
+                            </div>
+                            <div class="swiper-slide1 nav-link" data-bs-toggle="tab" data-bs-target="#new" role="tab" aria-controls="new" aria-selected="false">
+                                New token    
+                            </div>
+                        </div>
+                    <!-- </div> -->
+                </div>
+                <div class="tab-content mt-8">
+                  <div class="tab-pane fade show active" id="favorites" role="tabpanel">
+    <div class="d-flex justify-content-between">
+        Name
+        <p class="d-flex gap-8">
+            <span>Last price</span>
+            <span>Change</span>
+        </p>
+    </div>
+    <ul class="mt-16">
+        <!-- Coin 1: SOL -->
+        <li>
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-2.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">SOL</p>
+                        <span class="text-secondary">$420,15M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$194,50</span>
+                        <span class="coin-btn increase">+5,12%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Coin 2: XRP -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-4.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">XRP</p>
+                        <span class="text-secondary">$145,20M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,584</span>
+                        <span class="coin-btn increase">+2,15%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Coin 3: ETH -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-6.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ETH</p>
+                        <span class="text-secondary">$890,4M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$2.501,00</span>
+                        <span class="coin-btn increase">+1,71%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Coin 4: DOGE -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-5.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">DOGE</p>
+                        <span class="text-secondary">$95,10M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,128</span>
+                        <span class="coin-btn decrease">-3,40%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Coin 5: ARB -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-3.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ARB</p>
+                        <span class="text-secondary">$31,55M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,58</span>
+                        <span class="coin-btn decrease">-0,85%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Coin 6: AVAX -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-7.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">AVAX</p>
+                        <span class="text-secondary">$74,80M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$26,10</span>
+                        <span class="coin-btn increase">+6,45%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Coin 7: BTC -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-1.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">BTC</p>
+                        <span class="text-secondary">$1,58B</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$81.257,00</span>
+                        <span class="coin-btn increase">+3,98%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Coin 8: MATIC -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-10.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">MATIC</p>
+                        <span class="text-secondary">$19,36M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,422</span>
+                        <span class="coin-btn decrease">-1,15%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Coin 9: WETH -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-9.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">WETH</p>
+                        <span class="text-secondary">$24,34M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$2.500,80</span>
+                        <span class="coin-btn increase">+1,68%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+    </ul>       
+</div>
+                  <div class="tab-pane fade" id="top" role="tabpanel">
+    <div class="d-flex justify-content-between">
+        Name
+        <p class="d-flex gap-8">
+            <span>Last price</span>
+            <span>Change</span>
+        </p>
+    </div>
+    <ul class="mt-16">
+        <!-- Added to Top: BTC -->
+        <li>
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-1.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">BTC</p>
+                        <span class="text-secondary">$1,58B</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$81.257,00</span>
+                        <span class="coin-btn increase">+3,98%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Added to Top: SOL -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-2.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">SOL</p>
+                        <span class="text-secondary">$420,15M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$194,50</span>
+                        <span class="coin-btn increase">+5,12%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-6.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ETH</p>
+                        <span class="text-secondary">$890,4M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$2.501,00</span>
+                        <span class="coin-btn increase">+1,71%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-7.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">arb_ETH</p>
+                        <span class="text-secondary">$132,18M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$2.501,00</span>
+                        <span class="coin-btn increase">+1,71%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-8.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">WBTC</p>
+                        <span class="text-secondary">$310,56M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$81.200,50</span>
+                        <span class="coin-btn increase">+3,90%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-3.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ARB</p>
+                        <span class="text-secondary">$31,55M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,58</span>
+                        <span class="coin-btn decrease">-0,85%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Added Coin: BNB -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-4.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">BNB</p>
+                        <span class="text-secondary">$215,80M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$582,30</span>
+                        <span class="coin-btn increase">+2,45%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-9.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">WETH</p>
+                        <span class="text-secondary">$24,34M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$2.500,80</span>
+                        <span class="coin-btn increase">+1,68%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <!-- Added Coin: ADA -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-5.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ADA</p>
+                        <span class="text-secondary">$88,40M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,385</span>
+                        <span class="coin-btn increase">+4,10%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-10.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">MATIC</p>
+                        <span class="text-secondary">$19,36M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,422</span>
+                        <span class="coin-btn decrease">-1,15%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+    </ul>       
+</div>
+                  <div class="tab-pane fade" id="popular" role="tabpanel">
+    <div class="d-flex justify-content-between">
+        Name
+        <p class="d-flex gap-8">
+            <span>Last price</span>
+            <span>Change</span>
+        </p>
+    </div>
+    <ul class="mt-16">
+        <!-- Expanded / Randomized Top Coins -->
+        <li>
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-1.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">BTC</p>
+                        <span class="text-secondary">$1,24B</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$64.210,50</span>
+                        <span class="coin-btn increase">+2,45%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-2.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">SOL</p>
+                        <span class="text-secondary">$280,4M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$142,30</span>
+                        <span class="coin-btn increase">+5,12%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-4.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">BNB</p>
+                        <span class="text-secondary">$195,2M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$575,10</span>
+                        <span class="coin-btn increase">+0,85%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+
+        <!-- Original List Items -->
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-6.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ETH</p>
+                        <span class="text-secondary">$360,6M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1.878,80</span>
+                        <span class="coin-btn decrease">-1,62%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-5.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">XRP</p>
+                        <span class="text-secondary">$98,4M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,582</span>
+                        <span class="coin-btn decrease">-0,94%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-7.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">arb_ETH</p>
+                        <span class="text-secondary">$132,18M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1.878,80</span>
+                        <span class="coin-btn increase">+1,62%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-8.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">WBTC</p>
+                        <span class="text-secondary">$50,56M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$30.001,96</span>
+                        <span class="coin-btn decrease">-1,64%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-11.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ADA</p>
+                        <span class="text-secondary">$42,1M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,375</span>
+                        <span class="coin-btn increase">+1,15%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-3.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ARB</p>
+                        <span class="text-secondary">$31,55M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1,11</span>
+                        <span class="coin-btn increase">+3,71%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-12.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">DOGE</p>
+                        <span class="text-secondary">$28,9M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,104</span>
+                        <span class="coin-btn decrease">-2,31%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-9.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">WETH</p>
+                        <span class="text-secondary">$24,34M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1.878,56</span>
+                        <span class="coin-btn decrease">-1,62%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-13.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">AVAX</p>
+                        <span class="text-secondary">$21,8M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$23,45</span>
+                        <span class="coin-btn increase">+4,08%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-10.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">MATIC</p>
+                        <span class="text-secondary">$19,36M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,666</span>
+                        <span class="coin-btn decrease">-4,42%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+    </ul>      
+</div>
+       <div class="tab-pane fade" id="price" role="tabpanel">
+    <div class="d-flex justify-content-between">
+        Name
+        <p class="d-flex gap-8">
+            <span>Last price</span>
+            <span>Change</span>
+        </p>
+    </div>
+    <ul class="mt-16">
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-8.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">WBTC</p>
+                        <span class="text-secondary">$50,56M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$30.001,96</span>
+                        <span class="coin-btn decrease">-1,64%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-6.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ETH</p>
+                        <span class="text-secondary">$360,6M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1.878,80</span>
+                        <span class="coin-btn decrease">-1,62%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-7.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">arb_ETH</p>
+                        <span class="text-secondary">$132,18M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1.878,80</span>
+                        <span class="coin-btn increase">+1,62%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-9.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">WETH</p>
+                        <span class="text-secondary">$24,34M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1.878,56</span>
+                        <span class="coin-btn decrease">-1,62%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-2.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">BNB</p>
+                        <span class="text-secondary">$210,5M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$580,10</span>
+                        <span class="coin-btn increase">+0,85%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-1.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">SOL</p>
+                        <span class="text-secondary">$410,2M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$142,50</span>
+                        <span class="coin-btn increase">+5,12%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-4.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">AVAX</p>
+                        <span class="text-secondary">$88,4M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$25,30</span>
+                        <span class="coin-btn decrease">-2,10%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-3.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ARB</p>
+                        <span class="text-secondary">$31,55M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1,11</span>
+                        <span class="coin-btn increase">+3,71%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-10.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">MATIC</p>
+                        <span class="text-secondary">$19,36M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,666</span>
+                        <span class="coin-btn decrease">-4,42%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-5.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">DOGE</p>
+                        <span class="text-secondary">$65,1M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,12</span>
+                        <span class="coin-btn increase">+8,45%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+    </ul>      
+</div>
+                 <div class="tab-pane fade" id="new" role="tabpanel">
+    <div class="d-flex justify-content-between">
+        Name
+        <p class="d-flex gap-8">
+            <span>Last price</span>
+            <span>Change</span>
+        </p>
+    </div>
+    <ul class="mt-16">
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-1.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">SOL</p>
+                        <span class="text-secondary">$410,2M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$142,50</span>
+                        <span class="coin-btn increase">+5,12%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-2.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">BNB</p>
+                        <span class="text-secondary">$210,5M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$580,10</span>
+                        <span class="coin-btn increase">+0,85%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-6.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ETH</p>
+                        <span class="text-secondary">$360,6M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1.878,80</span>
+                        <span class="coin-btn decrease">-1,62%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-7.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">arb_ETH</p>
+                        <span class="text-secondary">$132,18M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1.878,80</span>
+                        <span class="coin-btn increase">+1,62%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-4.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">AVAX</p>
+                        <span class="text-secondary">$88,4M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$25,30</span>
+                        <span class="coin-btn decrease">-2,10%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-8.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">WBTC</p>
+                        <span class="text-secondary">$50,56M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$30.001,96</span>
+                        <span class="coin-btn decrease">-1,64%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-3.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">ARB</p>
+                        <span class="text-secondary">$31,55M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1,11</span>
+                        <span class="coin-btn increase">+3,71%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-5.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">DOGE</p>
+                        <span class="text-secondary">$65,1M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,12</span>
+                        <span class="coin-btn increase">+8,45%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-9.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">WETH</p>
+                        <span class="text-secondary">$24,34M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$1.878,56</span>
+                        <span class="coin-btn decrease">-1,62%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li class="mt-16">
+            <a href="choose-payment.html" class="coin-item style-2 gap-12">
+                <img src="images/coin/coin-10.jpg" alt="img" class="img">
+                <div class="content">
+                    <div class="title">
+                        <p class="mb-4 text-button">MATIC</p>
+                        <span class="text-secondary">$19,36M</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-12">
+                        <span class="text-small">$0,666</span>
+                        <span class="coin-btn decrease">-4,42%</span>
+                    </div>
+                </div>
+            </a>
+        </li>
+    </ul>      
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="menubar-footer footer-fixed">
+        <ul class="inner-bar">
+            <li class="active">
+                <a href="home.html">
+                    <i class="icon icon-home2"></i>
+                    Home
+                </a>
+            </li>
+            <li>
+                <a href="exchange-market.html">
+                    <i class="icon icon-exchange"></i>
+                    Exchange
+                </a>
+            </li>
+            <li>
+                <a href="earn.html">
+                    <i class="icon icon-earn"></i>
+                    Earn
+                </a>
+            </li>
+            <li>
+                <a href="wallet.html">
+                    <i class="icon icon-wallet"></i>
+                    Wallet
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- account -->
+    <div class="modal fade action-sheet" id="accountWallet">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span>Wallet</span>
+                    <span class="icon-cancel" data-bs-dismiss="modal"></span>
+                </div>
+                <ul class="mt-20 pb-16">
+                    <li data-bs-dismiss="modal"><div class="d-flex justify-content-between align-items-center gap-8 text-large item-check active dom-value">Account 1 <i class="icon icon-check-circle"></i> </div></li>
+                    <li class="mt-4" data-bs-dismiss="modal"><div class="d-flex  justify-content-between gap-8 text-large item-check dom-value">Account 2<i class="icon icon-check-circle"></i></div></li>
+                </ul>
+            </div>
+            
+        </div>
+    </div>
+ 
+   <!-- Notification Modal -->
+
+<!-- notification -->
+<div class="modal fade modalRight" id="notification" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog" role="document">
+
+        <div class="modal-content">
+
+            <div class="header fixed-top bg-surface d-flex align-items-center"
+                 style="height: 60px; padding: 0 16px;">
+
+                <!-- Visible Back Button -->
+                <button
+                    type="button"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                    style="
+                        border: none;
+                        background: transparent;
+                        font-size: 28px;
+                        line-height: 1;
+                        padding: 5px 10px;
+                        color: inherit;
+                        cursor: pointer;
+                        margin-right: 10px;
+                    "
+                >
+                    &lsaquo;
+                </button>
+
+                <h3 class="mb-0">Notification</h3>
+
+                <button
+                    id="markAllReadBtn"
+                    class="btn btn-sm text-primary p-0 ms-auto"
+                    style="font-size: 12px;"
+                >
+                    Mark all as read
+                </button>
+
+            </div>
+
+            <div class="overflow-auto pt-45 pb-16">
+
+                <div class="tf-container">
+
+                    <ul class="mt-12" id="notificationsList">
+                        <!-- Dynamic notification items populated here -->
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    
+    <!-- noti popup -->
+    <div class="modal fade modalCenter" id="modalNoti">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+           <div class="modal-content modal-sm">
+              <div class="p-16 line-bt text-center">
+                  <h4>“Cointex” Would Like To Send You Notifications</h4>
+                  <p class="mt-8 text-large">Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.</p>
+              </div>
+              <div class="grid-2">
+                 <a href="#" class="line-r text-center text-button fw-6 p-10 text-secondary btn-hide-modal" data-bs-dismiss="modal" >Don’t Allow</a>
+                 <a href="#" class="text-center text-button fw-6 p-10 text-primary btn-hide-modal"  data-bs-toggle="modal" data-bs-target="#notiPrivacy"> Allow</a> 
+              </a>
+              </div>
+           </div>
+        </div>
+    </div>
+
+    <!-- noti popup 2-->
+    <div class="modal fade modalCenter" id="notiPrivacy">
+       <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content p-20">
+             <div class="heading">
+              <h3>Privacy</h3>
+              <div class="mt-4 text-small">
+                  <p>A mobile app privacy policy is a legal statement that must be clear, conspicuous, and consented to by all users. It must disclose how a mobile app gathers, stores, and uses the personally identifiable information it collects from its users.</p>
+                  <p>A mobile privacy app is developed and presented to users so that mobile app developers stay compliant with state, federal, and international laws. As a result, they fulfill the legal requirement to safeguard user privacy while protecting the company itself from legal challenges.</p>
+              </div>
+              <h3 class="mt-12">Authorized Users</h3>
+              <p class="mt-4 text-small">
+                  A mobile app privacy policy is a legal statement that must be clear, conspicuous, and consented to by all users. It must disclose how a mobile app gathers, stores, and uses the personally identifiable information it collects from its users.
+              </p>
+              <div class="cb-noti mt-12">
+                <input type="checkbox" class="tf-checkbox" id="cb-ip"> 
+                <label for="cb-ip">I agree to the Term of service and Privacy policy</label>
+              </div>
+           
+             </div>
+             <div class="mt-20">
+                <a href="#" class="tf-btn md primary" data-bs-dismiss="modal">I Accept</a>
+             </div>
+          </div>
+       </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Wallet Integration Script -->
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const userId = localStorage.getItem('userId');
+    const token = localStorage.getItem('token');
+
+    if (!userId) {
+        console.error('User ID not found in localStorage.');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    let userData = null;
+
+    try {
+        const response = await fetch(`https://merit-server-ke48.onrender.com/api/users/${userId}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            userData = result.data;
+            populateAccounts(userData);
+        } else {
+            console.error('Failed to fetch user data:', result.message);
+        }
+    } catch (err) {
+        console.error('Error fetching wallet user profile:', err);
+    }
+
+    function populateAccounts(data) {
+        const accountList = document.getElementById('accountListContainer');
+        accountList.innerHTML = '';
+
+        const history = data.balanceHistory || [];
+
+        // 1. Filter ONLY 'completed' transactions
+        const completedTxns = history.filter(txn => txn.status === 'completed');
+
+        // Helper sets of currency categories
+        const FIAT_CURRENCIES = ['USD', 'EUR', 'GBP', 'NGN', 'CAD', 'AUD'];
+
+        // 2. Compute completed USD balance from history
+        const completedUsdBalance = completedTxns
+            .filter(txn => FIAT_CURRENCIES.includes(txn.currency?.toUpperCase()))
+            .reduce((sum, txn) => {
+                const isCredit = ['credit', 'deposit', 'topup', 'fund'].includes(txn.type);
+                const isDebit = ['withdraw', 'debit', 'withdrawal'].includes(txn.type);
+                if (isCredit) return sum + txn.amount;
+                if (isDebit) return sum - txn.amount;
+                return sum;
+            }, 0);
+
+        // 3. Primary USD Account
+        const usdAccount = {
+            id: 'usd-main',
+            label: 'USD Main Account',
+            balance: `$${completedUsdBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}`
+        };
+
+        // 4. Compute completed balances per Crypto Wallet
+        const cryptoAccounts = (data.cryptoAccounts || []).map(acc => {
+            const coinName = acc.coinName.toUpperCase();
+
+            const completedCryptoBalance = completedTxns
+                .filter(txn => txn.currency?.toUpperCase() === coinName)
+                .reduce((sum, txn) => {
+                    const isCredit = ['credit', 'deposit', 'topup', 'fund'].includes(txn.type);
+                    const isDebit = ['withdraw', 'debit', 'withdrawal'].includes(txn.type);
+                    if (isCredit) return sum + txn.amount;
+                    if (isDebit) return sum - txn.amount;
+                    return sum;
+                }, 0);
+
+            return {
+                id: acc._id,
+                label: `${acc.coinName} Wallet (${acc.network})`,
+                balance: `${completedCryptoBalance} ${acc.coinName}`
+            };
+        });
+
+        const allAccounts = [usdAccount, ...cryptoAccounts];
+
+        // Default selection: USD Account
+        updateSelectedDisplay(allAccounts[0].label, allAccounts[0].balance);
+
+        // Build list items in Modal
+        allAccounts.forEach(acc => {
+            const li = document.createElement('li');
+            li.className = 'p-12 mb-8 d-flex justify-content-between align-items-center border-bottom style-select';
+            li.style.cursor = 'pointer';
+            li.innerHTML = `
+                <div>
+                    <h6 class="mb-4">${acc.label}</h6>
+                    <small class="text-secondary">${acc.balance}</small>
+                </div>
+                <i class="icon-check text-primary check-mark" style="display: none;"></i>
+            `;
+
+            li.addEventListener('click', () => {
+                updateSelectedDisplay(acc.label, acc.balance);
+                
+                // Close Modal
+                const modalEl = document.getElementById('accountWallet');
+                const modalInstance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                modalInstance.hide();
+            });
+
+            accountList.appendChild(li);
+        });
+    }
+
+    function updateSelectedDisplay(label, balance) {
+        document.getElementById('selectedAccountLabel').textContent = label;
+        document.getElementById('displayedBalance').textContent = balance;
+    }
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Notification Integration Script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const userId = localStorage.getItem('userId');
+    const token = localStorage.getItem('token');
+    const notificationsList = document.getElementById('notificationsList');
+    const markAllReadBtn = document.getElementById('markAllReadBtn');
+    const notificationModal = document.getElementById('notification');
+    const notiBadge = document.getElementById('notiBadge');
+
+    // Initial load: fetch notifications to set badge count right away
+    if (userId) {
+        fetchNotifications();
+    }
+
+    if (notificationModal) {
+        // Refresh notifications when modal opens
+        notificationModal.addEventListener('show.bs.modal', fetchNotifications);
+    }
+
+    async function fetchNotifications() {
+        if (!userId) return;
+
+        try {
+            const response = await fetch(`https://merit-server-ke48.onrender.com/api/notifications/user/${userId}`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                renderNotifications(result.data);
+                updateBadgeFromList(result.data);
+            } else if (notificationsList) {
+                notificationsList.innerHTML = `<li class="text-center text-secondary py-16">Failed to load notifications</li>`;
+            }
+        } catch (err) {
+            console.error('Error fetching notifications:', err);
+            if (notificationsList) {
+                notificationsList.innerHTML = `<li class="text-center text-secondary py-16">Error loading notifications</li>`;
+            }
+        }
+    }
+
+    function updateBadgeFromList(notifications) {
+        if (!notiBadge) return;
+        const unreadCount = notifications.filter(item => !item.isRead).length;
+        updateBadgeUI(unreadCount);
+    }
+
+function updateBadgeUI(count) {
+    if (!notiBadge) return;
+
+    const displayCount = count > 99 ? '99+' : String(count);
+
+    notiBadge.textContent = displayCount;
+
+    // Always show the badge, including 0
+    notiBadge.classList.remove('d-none');
+}
+
+
+
+    function decrementBadge() {
+        if (!notiBadge) return;
+        let currentCount = parseInt(notiBadge.textContent, 10) || 0;
+        if (currentCount > 0) {
+            updateBadgeUI(currentCount - 1);
+        }
+    }
+
+    function renderNotifications(notifications) {
+        if (!notificationsList) return;
+        notificationsList.innerHTML = '';
+
+        if (!notifications || notifications.length === 0) {
+            notificationsList.innerHTML = `<li class="text-center text-secondary py-20">No notifications yet</li>`;
+            return;
+        }
+
+        notifications.forEach((item, index) => {
+            const li = document.createElement('li');
+            if (index > 0) li.className = 'mt-12';
+
+            const isRead = item.isRead;
+            const textClass = isRead ? 'text-secondary' : '';
+            const dotHtml = !isRead ? `<i class="dot-lg bg-primary"></i>` : '';
+
+            li.innerHTML = `
+                <a href="javascript:void(0)" class="noti-item bg-menuDark d-block p-12 rounded" data-id="${item._id}">
+                    <div class="pb-8 line-bt d-flex justify-content-between align-items-center gap-8">
+                        <p class="text-button fw-6 ${textClass}">${item.message || item.title}</p>
+                        ${dotHtml}
+                    </div>
+                    <span class="d-block mt-8 ${textClass}">${formatTimeAgo(item.createdAt)}</span>
+                </a>
+            `;
+
+            const notiLink = li.querySelector('.noti-item');
+            notiLink.addEventListener('click', async (e) => {
+                e.preventDefault();
+                if (!item.isRead) {
+                    const success = await markSingleAsRead(item._id, li);
+                    if (success) {
+                        item.isRead = true; // Update local state
+                        decrementBadge();
+                    }
+                }
+            });
+
+            notificationsList.appendChild(li);
+        });
+    }
+
+    async function markSingleAsRead(notificationId, listElement) {
+        try {
+            const response = await fetch(`https://merit-server-ke48.onrender.com/api/notifications/${notificationId}/read`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const textEl = listElement.querySelector('p');
+                const timeEl = listElement.querySelector('span');
+                const dotEl = listElement.querySelector('.dot-lg');
+
+                if (textEl) textEl.classList.add('text-secondary');
+                if (timeEl) timeEl.classList.add('text-secondary');
+                if (dotEl) dotEl.remove();
+                return true;
+            }
+        } catch (err) {
+            console.error('Error marking notification as read:', err);
+        }
+        return false;
+    }
+
+    // Mark All As Read
+    if (markAllReadBtn) {
+        markAllReadBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (!userId) return;
+
+            try {
+                const response = await fetch(`https://merit-server-ke48.onrender.com/api/notifications/user/${userId}/read-all`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    updateBadgeUI(0);
+                    fetchNotifications();
+                }
+            } catch (err) {
+                console.error('Error marking all notifications as read:', err);
+            }
+        });
+    }
+
+    function formatTimeAgo(dateString) {
+        if (!dateString) return '';
+        const now = new Date();
+        const date = new Date(dateString);
+        const seconds = Math.floor((now - date) / 1000);
+
+        if (seconds < 60) return 'Just now';
+        const minutes = Math.floor(seconds / 60);
+        if (minutes < 60) return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+        const hours = Math.floor(minutes / 60);
+        if (hours < 24) return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+        const days = Math.floor(hours / 24);
+        if (days < 30) return `${days} day${days > 1 ? 's' : ''} ago`;
+        return date.toLocaleDateString();
+    }
+});
+</script>
+
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/swiper-bundle.min.js"></script>
+    <script type="text/javascript" src="js/carousel.js"></script>
+    <script type="text/javascript" src="js/apexcharts.js"></script>
+    <script type="text/javascript" src="js/chart.bundle.min.js"></script>
+    <script type="text/javascript" src="js/line-chart.js"></script>
+
+    <script type="text/javascript" src="js/main.js"></script>
+
+   
+    
+</body>
+</html>

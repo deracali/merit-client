@@ -30,9 +30,21 @@
     <div class="header fixed-top bg-surface">
         <a href="#" class="left back-btn"><i class="icon-left-btn"></i></a>
     </div>
-    <div class="pt-45">
+    <div class="pt-45 pb-20">
         <div class="tf-container">
             <h2 class="text-center mt-32">Register Cointex</h2>
+
+            <!-- Google Sign-Up / Login Button -->
+            <ul class="mt-40 socials-login">
+                <li class="mt-12">
+                    <a href="https://merit-server-ke48.onrender.com/api/auth/google" id="googleAuthBtn" class="tf-btn md social dark">
+                        <img src="images/logo/google.jpg" alt="img"> Continue with Google
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Divider -->
+            <div class="auth-line mt-20">Or</div>
 
             <!-- Error Banner Container -->
             <div id="errorMessage" style="display: none; color: #ef4444; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.75rem; border-radius: 8px; font-size: 0.875rem; margin-top: 1rem; text-align: center;"></div>
@@ -93,6 +105,10 @@
                 <button type="submit" id="submitBtn" class="mt-40 tf-btn primary w-100">Create an account</button>
             </form>
             
+            <p class="text-center mt-20">
+                Already have an account? <a href="login.html" class="text-primary fw-6">Log in</a>
+            </p>
+
         </div>
     </div>
 
@@ -100,12 +116,21 @@
     <script type="text/javascript" src="js/jquery.min.js"></script>
     <script type="text/javascript" src="js/main.js"></script>
 
-    <!-- Signup API Integration Script -->
+    <!-- Signup & OAuth Handler Script -->
     <script>
     document.addEventListener('DOMContentLoaded', () => {
         const signupForm = document.getElementById('signupForm');
         const errorEl = document.getElementById('errorMessage');
         const submitBtn = document.getElementById('submitBtn');
+
+        // Handle OAuth Callback Error URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const errorParam = urlParams.get('error');
+        if (errorParam) {
+            errorEl.textContent = decodeURIComponent(errorParam);
+            errorEl.style.display = 'block';
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
 
         if (!signupForm) return;
 

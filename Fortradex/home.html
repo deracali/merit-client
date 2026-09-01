@@ -1217,22 +1217,7 @@
 </div>
 
     
-    <!-- noti popup -->
-    <div class="modal fade modalCenter" id="modalNoti">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-           <div class="modal-content modal-sm">
-              <div class="p-16 line-bt text-center">
-                  <h4>“Cointex” Would Like To Send You Notifications</h4>
-                  <p class="mt-8 text-large">Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.</p>
-              </div>
-              <div class="grid-2">
-                 <a href="#" class="line-r text-center text-button fw-6 p-10 text-secondary btn-hide-modal" data-bs-dismiss="modal" >Don’t Allow</a>
-                 <a href="#" class="text-center text-button fw-6 p-10 text-primary btn-hide-modal"  data-bs-toggle="modal" data-bs-target="#notiPrivacy"> Allow</a> 
-              </a>
-              </div>
-           </div>
-        </div>
-    </div>
+
 
     <!-- noti popup 2-->
     <div class="modal fade modalCenter" id="notiPrivacy">
@@ -1287,7 +1272,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!userId) {
         console.error('User ID not found in localStorage.');
-        window.location.href = 'login.html';
+        window.location.href = 'log-in.html';
         return;
     }
 

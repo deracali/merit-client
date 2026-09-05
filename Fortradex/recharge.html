@@ -213,35 +213,55 @@
 } else if (addr.type === 'CRYPTO') {
     primaryTitle = `${addr.network || 'Crypto'} Transfer`;
     copyTargetValue = addr.cryptoAddress || '';
-    detailsMarkup = `
-        <div class="mt-8 text-small">
-            <div><span class="text-secondary">Network:</span> <strong class="text-white">${addr.network || 'N/A'}</strong></div>
-            <div class="mt-4 d-inline-flex align-items-center justify-content-between gap-8 accent-box-v2 bg-menuDark p-8 rounded w-100">
-                <div class="flex-grow-1 min-w-0">
-                    <span class="text-secondary d-block">Wallet Address:</span>
-                    <span class="copyable-value text-primary fs-12 fw-6 text-truncate d-block">${addr.cryptoAddress || 'N/A'}</span>
-                </div>
-                <button type="button" class="copy-btn w-auto flex-shrink-0 text-small text-white d-inline-flex align-items-center gap-4 border-0" data-copy="${copyTargetValue}">
-                    <i class="icon-copy"></i> Copy
+detailsMarkup = `
+    <div class="responsive-address-container w-100 mt-3" style="max-width: 100%;">
+        <div class="accent-box-v2 bg-menuDark p-3 rounded d-flex flex-column gap-2 w-100" style="box-sizing: border-box;">
+            
+            <!-- Column Item 1: Network Label & Value -->
+            <div class="w-100 mb-1">
+                <span class="text-secondary d-block fs-12 mb-1">Network</span>
+                <strong class="text-white d-block fs-14">${addr.network || 'N/A'}</strong>
+            </div>
+
+            <!-- Column Item 2: Wallet Address Header & Full String -->
+            <div class="w-100 mb-2" style="min-width: 0;">
+                <span class="text-secondary d-block fs-12 mb-1">Wallet Address</span>
+                <span class="copyable-value text-primary fs-12 fw-6 d-block" style="word-break: break-all; overflow-wrap: anywhere; line-height: 1.4;">
+                    ${addr.cryptoAddress || 'N/A'}
+                </span>
+            </div>
+
+            <!-- Column Item 3: Full Width Copy Button -->
+            <div class="w-100 pt-1">
+                <button type="button" class="copy-btn w-100 text-white d-flex align-items-center justify-content-center gap-2 border-0 py-2 px-3 rounded text-center" data-copy="${copyTargetValue}" style="min-height: 44px; cursor: pointer;">
+                    <i class="icon-copy"></i>
+                    <span>Copy Address</span>
                 </button>
             </div>
+
         </div>
-    `;
+    </div>
+`;
 }
 
-                return `
-                    <li class="${idx > 0 ? 'mt-12' : ''}">
-                        <div class="accent-box item-check-style3 bg-menuDark address-option ${idx === 0 ? 'active' : ''}" data-id="${addr._id}">
-                            <div class="d-flex justify-content-between align-items-center w-100">
-                                <h5 class="d-flex align-items-center gap-8">
-                                    <i class="${activeConfig.icon}"></i> ${primaryTitle}
-                                </h5>
-                                <span class="text-small text-primary fw-6">${badgeText}</span>
-                            </div>
-                            ${detailsMarkup}
-                        </div>
-                    </li>
-                `;
+             return `
+    <li class="${idx > 0 ? 'mt-12' : ''}">
+        <div class="accent-box item-check-style3 bg-menuDark address-option d-flex flex-column align-items-stretch ${idx === 0 ? 'active' : ''}" data-id="${addr._id}">
+            <!-- Header Row -->
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <h5 class="d-flex align-items-center gap-8 mb-0">
+                    <i class="${activeConfig.icon}"></i> ${primaryTitle}
+                </h5>
+                <span class="text-small text-primary fw-6">${badgeText}</span>
+            </div>
+            
+            <!-- Details Component (Stacks directly underneath) -->
+            <div class="w-100">
+                ${detailsMarkup}
+            </div>
+        </div>
+    </li>
+`;
             }).join('');
 
             // Card selection click binding

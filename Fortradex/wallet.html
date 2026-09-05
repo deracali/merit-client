@@ -153,7 +153,7 @@
                 <img src="images/avt/avt2.jpg" alt="img" class="avt">
                 <div class="info">
                     <p class="text-xsmall text-secondary">Welcome back!</p>
-                    <h5 class="mt-4">Tony Nguyen</h5>
+                    <h5 id="userName"></h5>
 
                 </div>
             </a>
@@ -528,24 +528,44 @@
 
 </div>
 
-    
-    <!-- noti popup -->
-    <div class="modal fade modalCenter" id="modalNoti">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-           <div class="modal-content modal-sm">
-              <div class="p-16 line-bt text-center">
-                  <h4>“Cointex” Would Like To Send You Notifications</h4>
-                  <p class="mt-8 text-large">Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.</p>
-              </div>
-              <div class="grid-2">
-                 <a href="#" class="line-r text-center text-button fw-6 p-10 text-secondary btn-hide-modal" data-bs-dismiss="modal" >Don’t Allow</a>
-                 <a href="#" class="text-center text-button fw-6 p-10 text-primary btn-hide-modal"  data-bs-toggle="modal" data-bs-target="#notiPrivacy"> Allow</a> 
-              </a>
-              </div>
-           </div>
-        </div>
-    </div>
 
+
+  <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const userNameElement = document.getElementById('userName');
+    
+    // Retrieve the user object from localStorage
+    const storedUser = localStorage.getItem('user');
+
+    if (storedUser) {
+        try {
+            const user = JSON.parse(storedUser);
+
+            // Extract the best available name from your user object schema
+            let name = user.displayName;
+
+            if (!name && user.firstName) {
+                name = `${user.firstName} ${user.lastName || ''}`.trim();
+            }
+
+            if (!name && user.kyc && user.kyc.firstName) {
+                name = `${user.kyc.firstName} ${user.kyc.lastName || ''}`.trim();
+            }
+
+            if (!name) {
+                name = user.email || 'User';
+            }
+
+            // Update the DOM element
+            if (userNameElement) {
+                userNameElement.textContent = name;
+            }
+        } catch (error) {
+            console.error('Error parsing user data from localStorage:', error);
+        }
+    }
+});
+    </script>
 
 
 
